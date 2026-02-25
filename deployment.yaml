@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gotenberg-hwp
+  namespace: rapidrag
+  labels:
+    app: gotenberg-hwp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gotenberg-hwp
+  template:
+    metadata:
+      labels:
+        app: gotenberg-hwp
+    spec:
+      containers:
+      - name: gotenberg-hwp
+        image: skcha/gotenberg-hwp:8.26.0-0.7.10
+        ports:
+        - containerPort: 3000
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: "1"
+            memory: 1Gi

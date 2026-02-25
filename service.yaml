@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: gotenberg-hwp
+  namespace: rapidrag
+  labels:
+    app: gotenberg-hwp
+spec:
+  selector:
+    app: gotenberg-hwp
+  ports:
+    - protocol: TCP
+      port: 3000
+      targetPort: 3000
+  type: ClusterIP
