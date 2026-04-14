@@ -8,13 +8,12 @@ TAG := $(GOTENBERG_VERSION)-$(H2O_VERSION)
 all: build
 
 build:
-	docker build \
+	docker buildx build --platform linux/amd64,linux/arm64 \
 		--build-arg GOTENBERG_VERSION=v$(GOTENBERG_VERSION) \
 		--build-arg H2O_VERSION=v$(H2O_VERSION) \
-		-t $(IMAGE_NAME):$(TAG) .
+		-t $(IMAGE_NAME):$(TAG) --push .
 
-push:
-	docker push $(IMAGE_NAME):$(TAG)
+push: build
 
 help:
 	@echo "Available targets:"

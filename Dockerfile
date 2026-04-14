@@ -45,7 +45,6 @@ RUN set -eux; \
     "https://github.com/ebandal/H2Orestart/releases/download/${H2O_VERSION}/H2Orestart.oxt"; \
     echo "${H2O_SHA256}  /tmp/H2Orestart.oxt" | sha256sum -c -; \
     unopkg add --shared --force --suppress-license /tmp/H2Orestart.oxt; \
-    unopkg list --shared | grep -i h2orestart; \
     rm -f /tmp/H2Orestart.oxt
 
 USER gotenberg
